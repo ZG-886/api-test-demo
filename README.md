@@ -5,11 +5,13 @@
 <p align="center">
 
 &#x20; 基于 <strong>Pytest + Requests + Allure</strong> 的 YAML 数据驱动接口自动化测试框架，集成 <strong>GitHub Actions</strong> 持续集成
+<a href="https://zg-886.github.io/api-test-demo">
+    <img src="https://img.shields.io/badge/📊_查看最新测试报告-Click_Here-FF6F00?style=flat-square" alt="Allure Report"/>
+  </a>
 
 </p>
 
-
-
+  
 <p align="center">
 
 &#x20; <a href="https://github.com/ZG-886/api-test-demo/actions/workflows/api\_test.yaml">

@@ -50,3 +50,15 @@ jobs:
         with:
           name: allure-report
           path: allure-report/
+	  retention-days: 7
+	# ===== 新增：部署报告到 GitHub Pages =====
+      - name: Deploy to GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: allure-report
+          # 如果报告里有子目录，必须加下面这行，否则页面会 404
+          destination_dir: ./
+          # 每次部署覆盖旧报告，保持仓库干净
+          force_orphan: true
