@@ -10,7 +10,7 @@ on:
     branches: [ main ]
   workflow_dispatch:
   schedule:
-    - cron: "0 2 * * *"  # 每天 UTC 2 点自动跑
+    - cron: "0 2 * * *"
 
 jobs:
   api-test:
@@ -20,27 +20,37 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # ===== 核心改动：用 Docker 替代原来的 Python 安装步骤 =====
-      - name: Build Docker image
-        run: |
-          docker build -t api-test-demo .
+      # ===== 设置 Buildx（启用高级缓存）=====
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
+      # ===== 构建镜像（带缓存）=====
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          load: true
+          tags: api-test-demo:latest
+          cache-from: type=gha        # ← 从 GitHub Actions 缓存读取
+          cache-to: type=gha,mode=max # ← 写入 GitHub Actions 缓存
+
+      # ===== 在容器中执行测试 =====
       - name: Run tests in container
         run: |
           docker run --rm \
             -v ${{ github.workspace }}/allure-results:/app/allure-results \
-            api-test-demo \
+            api-test-demo:latest \
             pytest test_yaml_driven.py --alluredir=allure-results --clean-alluredir
         continue-on-error: true
 
-      # ===== 报告生成仍然在宿主机跑（避免每次构建镜像都装 Java）=====
+      # ===== 报告生成（宿主机执行）=====
       - name: Setup Allure Commandline
         if: always()
         run: |
           wget -q https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.tgz
           tar -zxvf allure-2.27.0.tgz
           echo "$GITHUB_WORKSPACE/allure-2.27.0/bin" >> "$GITHUB_PATH"
-          export PATH="$GITHUB_WORKSPACE/allure-2.27.0/bin:$PATH"
 
       - name: Generate Allure report
         if: always()
