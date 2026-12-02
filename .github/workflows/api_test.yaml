@@ -9,6 +9,8 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"  # 每天 UTC 2 点自动跑
 
 jobs:
   api-test:
@@ -18,33 +20,32 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: 'pip'
-
-      - name: Install dependencies
+      # ===== 核心改动：用 Docker 替代原来的 Python 安装步骤 =====
+      - name: Build Docker image
         run: |
-          pip install -r requirements.txt
-          pip install allure-pytest
+          docker build -t api-test-demo .
 
+      - name: Run tests in container
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}/allure-results:/app/allure-results \
+            api-test-demo \
+            pytest test_yaml_driven.py --alluredir=allure-results --clean-alluredir
+        continue-on-error: true
+
+      # ===== 报告生成仍然在宿主机跑（避免每次构建镜像都装 Java）=====
       - name: Setup Allure Commandline
+        if: always()
         run: |
           wget -q https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.tgz
           tar -zxvf allure-2.27.0.tgz
           echo "$GITHUB_WORKSPACE/allure-2.27.0/bin" >> "$GITHUB_PATH"
           export PATH="$GITHUB_WORKSPACE/allure-2.27.0/bin:$PATH"
-          allure --version
-
-      - name: Run pytest
-        run: |
-          pytest test_yaml_driven.py --alluredir=allure-results --clean-alluredir
-        continue-on-error: true
 
       - name: Generate Allure report
         if: always()
         run: |
+          export PATH="$GITHUB_WORKSPACE/allure-2.27.0/bin:$PATH"
           allure generate allure-results -o allure-report --clean
 
       - name: Upload report artifact
