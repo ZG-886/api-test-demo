@@ -1,0 +1,18 @@
+# 文件路径：data/post_cases.yaml
+- name: 查询存在的文章
+  method: GET
+  path: /posts/1
+  expect:
+    status: 200
+
+- name: 查询另一篇存在的文章
+  method: GET
+  path: /posts/50
+  expect:
+    status: 200
+
+- name: 查询不存在的文章
+  method: GET
+  path: /posts/99999
+  expect:
+    status: 404
