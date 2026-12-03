@@ -20,20 +20,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # ===== 设置 Buildx（启用高级缓存）=====
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      # ===== 构建镜像（带缓存）=====
+      # ===== 核心改动：直接用原生 docker build，抛弃 setup-buildx =====
       - name: Build Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: false
-          load: true
-          tags: api-test-demo:latest
-          cache-from: type=gha        # ← 从 GitHub Actions 缓存读取
-          cache-to: type=gha,mode=max # ← 写入 GitHub Actions 缓存
+        run: |
+          docker build -t api-test-demo:latest .
 
       # ===== 在容器中执行测试 =====
       - name: Run tests in container
