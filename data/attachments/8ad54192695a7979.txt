@@ -1,0 +1,2 @@
+INFO     api_client:api_client.py:23 --> GET https://jsonplaceholder.typicode.com/posts/99999 params=None json=None
+INFO     api_client:api_client.py:26 <-- 404 {}
