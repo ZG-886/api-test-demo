@@ -1,6 +1,8 @@
 import logging
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 logger = logging.getLogger(__name__)
 
@@ -15,6 +17,18 @@ class ApiClient:
             "Content-Type": "application/json",
             "Accept": "application/json",
         })
+        # 公开演示接口偶发超时/限流，加轻量重试避免网络抖动造成流水线假失败
+        retry = Retry(
+            connect=2,
+            read=2,
+            status=2,
+            backoff_factor=1.0,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=None,
+        )
+        adapter = HTTPAdapter(max_retries=retry)
+        self.session.mount("http://", adapter)
+        self.session.mount("https://", adapter)
 
     def request(self, method: str, path: str, expect_status: int = None, **kwargs):
         url = f"{self.base_url}{path}"

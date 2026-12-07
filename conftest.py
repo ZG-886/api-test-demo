@@ -1,4 +1,5 @@
 import logging
+import os
 
 import pytest
 
@@ -9,12 +10,37 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
 )
 
-BASE_URL = "https://jsonplaceholder.typicode.com"
+DEFAULT_BASE_URL = "https://jsonplaceholder.typicode.com"
+
+
+def pytest_addoption(parser):
+    """注册命令行参数，支持多环境切换：
+    pytest --base-url=https://staging.example.com
+    或设置环境变量 API_BASE_URL
+    """
+    parser.addoption(
+        "--base-url",
+        action="store",
+        default=None,
+        help="接口测试的目标环境地址，优先级高于 API_BASE_URL 环境变量",
+    )
+
 
 @pytest.fixture(scope="session")
-def client():
+def base_url(request):
+    """环境地址解析：命令行参数 > 环境变量 > 默认值"""
+    return (
+        request.config.getoption("--base-url")
+        or os.environ.get("API_BASE_URL")
+        or DEFAULT_BASE_URL
+    )
+
+
+@pytest.fixture(scope="session")
+def client(base_url):
     """整个测试会话共享一个客户端实例"""
-    c = ApiClient(BASE_URL)
+    logging.info("本次测试目标环境: %s", base_url)
+    c = ApiClient(base_url)
     yield c
     c.close()
 

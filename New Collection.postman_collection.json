@@ -1,0 +1,73 @@
+{
+  "info": {
+    "_postman_id": "0c318bc9-4f53-4fc7-b1a3-f837f5da3417",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60710831",
+    "_collection_link": "https://go.postman.co/collection/60710831-0c318bc9-4f53-4fc7-b1a3-f837f5da3417?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// 1. 校验状态码是否为 200",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// 2. 校验响应时间是否小于 2000ms（因为 httpbin 比较慢，我们放宽一点）",
+              "pm.test(\"Response time is less than 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "// 3. 校验返回的 JSON 里是否包含 headers 字段",
+              "pm.test(\"Response has headers field\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('headers');",
+              "});",
+              "",
+              "// 4. 提取响应中的 url 字段，并设置为环境变量",
+              "var jsonData = pm.response.json();",
+              "pm.environment.set(\"my_url\", jsonData.url);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://httpbin.org/get",
+          "protocol": "https",
+          "host": [
+            "httpbin",
+            "org"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get With Variable",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{my_url}}",
+          "host": [
+            "{{my_url}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

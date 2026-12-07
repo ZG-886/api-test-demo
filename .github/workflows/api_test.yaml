@@ -41,7 +41,7 @@ jobs:
           docker run --rm \
             -v ${{ github.workspace }}/allure-results:/app/allure-results \
             api-test-demo:latest \
-            pytest test_yaml_driven.py --alluredir=allure-results --clean-alluredir
+            pytest --alluredir=allure-results --clean-alluredir
         continue-on-error: true
 
       # ===== 报告生成（宿主机执行）=====

@@ -7,8 +7,8 @@ Write-Host "=== 1. 激活虚拟环境 ===" -ForegroundColor Cyan
 Write-Host "=== 2. 安装依赖 ===" -ForegroundColor Cyan
 pip install -r requirements.txt -q
 
-Write-Host "=== 3. 执行测试 ===" -ForegroundColor Cyan
-pytest test_yaml_driven.py --alluredir=allure-results --clean-alluredir
+Write-Host "=== 3. 执行测试（全部用例） ===" -ForegroundColor Cyan
+pytest --alluredir=allure-results --clean-alluredir
 $exitCode = $LASTEXITCODE
 
 Write-Host "=== 4. 生成 Allure 报告 ===" -ForegroundColor Cyan

@@ -1,18 +1,176 @@
-# 文件路径：data/post_cases.yaml
-- name: 查询存在的文章
-  method: GET
-  path: /posts/1
-  expect:
-    status: 200
+# data/post_cases.yaml
+# 帖子模块测试数据：一个用例函数 + 多组数据 = 多条用例
+# 新增用例只需在此追加一段配置，无需改动 Python 代码
 
-- name: 查询另一篇存在的文章
-  method: GET
-  path: /posts/50
+- name: "创建帖子-全字段正常"
+  feature: "帖子管理"
+  story: "创建帖子"
+  severity: "critical"
+  request:
+    method: "POST"
+    path: "/posts"
+    json:
+      userId: 1
+      title: "接口自动化测试框架"
+      body: "基于 Pytest + Requests + Allure 搭建"
   expect:
-    status: 200
+    status_code: 201
+    check_schema: true
+    fields:
+      userId: 1
+      title: "接口自动化测试框架"
+      body: "基于 Pytest + Requests + Allure 搭建"
+    has_id: true
 
-- name: 查询不存在的文章
-  method: GET
-  path: /posts/99999
+- name: "创建帖子-标题含中文与特殊字符"
+  feature: "帖子管理"
+  story: "创建帖子"
+  severity: "normal"
+  request:
+    method: "POST"
+    path: "/posts"
+    json:
+      userId: 1
+      title: "测试：<特殊字符> & 中文标题 #1"
+      body: "验证 UTF-8 编码是否正常"
   expect:
-    status: 404
+    status_code: 201
+    check_schema: true
+    fields:
+      title: "测试：<特殊字符> & 中文标题 #1"
+    has_id: true
+
+- name: "创建帖子-标题为超长字符串"
+  feature: "帖子管理"
+  story: "创建帖子"
+  severity: "minor"
+  request:
+    method: "POST"
+    path: "/posts"
+    json:
+      userId: 1
+      # 162 个字符（含中文与数字），验证长文本与 UTF-8 传输不被截断
+      title: &long_title "接口自动化测试框架超长标题边界验证0123456789接口自动化测试框架超长标题边界验证0123456789接口自动化测试框架超长标题边界验证0123456789接口自动化测试框架超长标题边界验证0123456789接口自动化测试框架超长标题边界验证0123456789接口自动化测试框架超长标题边界验证0123456789"
+      body: "标题长度超过 150 字符，期望服务端原样返回而非静默截断"
+  expect:
+    status_code: 201
+    check_schema: true
+    fields:
+      title: *long_title
+    has_id: true
+
+- name: "创建帖子-缺少body字段"
+  feature: "帖子管理"
+  story: "创建帖子"
+  severity: "normal"
+  request:
+    method: "POST"
+    path: "/posts"
+    json:
+      userId: 1
+      title: "只有标题没有内容"
+  expect:
+    status_code: 201
+    check_schema: false
+    fields:
+      title: "只有标题没有内容"
+
+- name: "创建帖子-userId为0"
+  feature: "帖子管理"
+  story: "创建帖子"
+  severity: "minor"
+  request:
+    method: "POST"
+    path: "/posts"
+    json:
+      userId: 0
+      title: "边界值测试"
+      body: "userId 为 0"
+  expect:
+    status_code: 201
+    check_schema: true
+    fields:
+      userId: 0
+
+- name: "查询帖子详情-存在的ID"
+  feature: "帖子管理"
+  story: "查询帖子"
+  severity: "critical"
+  request:
+    method: "GET"
+    path: "/posts/1"
+  expect:
+    status_code: 200
+    check_schema: true
+    fields:
+      id: 1
+      userId: 1
+
+- name: "查询帖子详情-不存在的ID"
+  feature: "帖子管理"
+  story: "查询帖子"
+  severity: "normal"
+  request:
+    method: "GET"
+    path: "/posts/999999"
+  expect:
+    status_code: 404
+    check_schema: false
+
+- name: "查询帖子列表-默认返回100条"
+  feature: "帖子管理"
+  story: "查询帖子"
+  severity: "normal"
+  request:
+    method: "GET"
+    path: "/posts"
+  expect:
+    status_code: 200
+    check_schema: false
+    list_length: 100
+
+- name: "按用户ID过滤帖子-userId=1返回10条"
+  feature: "帖子管理"
+  story: "查询帖子"
+  severity: "normal"
+  request:
+    method: "GET"
+    path: "/posts"
+    params:
+      userId: 1
+  expect:
+    status_code: 200
+    check_schema: false
+    list_length: 10
+    all_fields_match:
+      userId: 1
+
+- name: "更新帖子-PUT全量更新"
+  feature: "帖子管理"
+  story: "更新帖子"
+  severity: "normal"
+  request:
+    method: "PUT"
+    path: "/posts/1"
+    json:
+      id: 1
+      userId: 1
+      title: "更新后的标题"
+      body: "更新后的内容"
+  expect:
+    status_code: 200
+    check_schema: true
+    fields:
+      title: "更新后的标题"
+      body: "更新后的内容"
+
+- name: "删除帖子-DELETE返回200"
+  feature: "帖子管理"
+  story: "删除帖子"
+  severity: "normal"
+  request:
+    method: "DELETE"
+    path: "/posts/1"
+  expect:
+    status_code: 200
+    check_schema: false
