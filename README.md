@@ -6,6 +6,7 @@
     <img src="https://img.shields.io/badge/📊_查看最新测试报告-Click_Here-FF6F00?style=flat-square" alt="Allure Report"/>
   </a>
 </p>
+<img width="1235" height="683" alt="image" src="https://github.com/user-attachments/assets/a00afd3f-51ef-4ecd-bd94-7e8705ee73fe" />
 
 <p align="center">
   <a href="https://github.com/ZG-886/api-test-demo/actions/workflows/api_test.yaml">
