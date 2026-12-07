@@ -316,7 +316,6 @@ Checkout 代码 → 安装 Python 3.12 → 安装依赖 → 安装 Allure CLI
 
 
 
-\- \[ ] 将 Allure 报告发布为 GitHub Pages，提供在线访问链接
 
 \- \[ ] 接入钉钉 / 飞书机器人，测试完成后自动推送结果通知
 
