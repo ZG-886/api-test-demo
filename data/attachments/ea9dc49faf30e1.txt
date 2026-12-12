@@ -1,0 +1,7 @@
+2026-12-12 03:18:12,150 [INFO] --> POST https://jsonplaceholder.typicode.com/posts params=None json={'userId': 1, 'title': '接口自动化测试框架', 'body': '基于 Pytest + Requests + Allure 搭建'}
+2026-12-12 03:18:12,252 [INFO] <-- 201 {
+  "userId": 1,
+  "title": "接口自动化测试框架",
+  "body": "基于 Pytest + Requests + Allure 搭建",
+  "id": 101
+}

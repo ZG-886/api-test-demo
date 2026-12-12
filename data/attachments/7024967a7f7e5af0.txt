@@ -1,0 +1,7 @@
+2026-12-12 03:18:12,256 [INFO] --> POST https://jsonplaceholder.typicode.com/posts params=None json={'userId': 1, 'title': '测试：<特殊字符> & 中文标题 #1', 'body': '验证 UTF-8 编码是否正常'}
+2026-12-12 03:18:12,354 [INFO] <-- 201 {
+  "userId": 1,
+  "title": "测试：<特殊字符> & 中文标题 #1",
+  "body": "验证 UTF-8 编码是否正常",
+  "id": 101
+}

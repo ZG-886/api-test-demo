@@ -1,0 +1,2 @@
+2026-12-12 03:18:13,235 [INFO] --> DELETE https://jsonplaceholder.typicode.com/posts/1 params=None json=None
+2026-12-12 03:18:13,332 [INFO] <-- 200 {}

@@ -1,0 +1,9 @@
+INFO     api_client:api_client.py:37 --> POST https://jsonplaceholder.typicode.com/posts params=None json={'title': '一天的接口测试练习', 'body': '验证创建与查询的一致性', 'userId': 7}
+INFO     api_client:api_client.py:40 <-- 201 {
+  "title": "一天的接口测试练习",
+  "body": "验证创建与查询的一致性",
+  "userId": 7,
+  "id": 101
+}
+INFO     api_client:api_client.py:37 --> GET https://jsonplaceholder.typicode.com/posts/101 params=None json=None
+INFO     api_client:api_client.py:40 <-- 404 {}

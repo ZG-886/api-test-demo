@@ -1,0 +1,9 @@
+2026-12-12 03:18:11,837 [INFO] --> POST https://jsonplaceholder.typicode.com/posts params=None json={'title': '一天的接口测试练习', 'body': '验证创建与查询的一致性', 'userId': 7}
+2026-12-12 03:18:11,936 [INFO] <-- 201 {
+  "title": "一天的接口测试练习",
+  "body": "验证创建与查询的一致性",
+  "userId": 7,
+  "id": 101
+}
+2026-12-12 03:18:11,936 [INFO] --> GET https://jsonplaceholder.typicode.com/posts/101 params=None json=None
+2026-12-12 03:18:12,033 [INFO] <-- 404 {}

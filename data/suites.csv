@@ -1,0 +1,24 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","100","","test_posts","","","","test_create_post_missing_field","异常场景：缺少必填字段时，服务应给出明确的错误信号"
+"passed","Sat Dec 12 03:18:11 UTC 2026","Sat Dec 12 03:18:11 UTC 2026","13","","test_posts","","","","test_get_post[99999-404]",""
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","14","","test_yaml_driven","TestPostApi","","","查询帖子详情-存在的ID","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:11 UTC 2026","Sat Dec 12 03:18:11 UTC 2026","38","","test_posts","","","","test_get_post[1-200]",""
+"passed","Sat Dec 12 03:18:13 UTC 2026","Sat Dec 12 03:18:13 UTC 2026","12","","test_yaml_driven","TestPostApi","","","查询不存在的文章应返回404",""
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","12","","test_posts","","","","test_get_post_with_auth","需要登录态的用例：验证带 token 请求能正常返回"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","100","","test_yaml_driven","TestPostApi","","","创建帖子-缺少body字段","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:13 UTC 2026","271","","test_yaml_driven","TestPostApi","","","更新帖子-PUT全量更新","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","336","","test_yaml_driven","TestPostApi","","","创建帖子-标题为超长字符串","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","15","","test_yaml_driven","TestPostApi","","","查询帖子列表-默认返回100条","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:11 UTC 2026","Sat Dec 12 03:18:11 UTC 2026","14","","test_posts","","","","test_get_post[50-200]",""
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","12","","test_yaml_driven","TestPostApi","","","按用户ID过滤帖子-userId=1返回10条","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","13","","test_yaml_driven","TestPostApi","","","查询帖子详情-不存在的ID","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","105","","test_yaml_driven","TestPostApi","","","创建帖子-全字段正常","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:11 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","197","","test_posts","","","","test_create_and_query_post","场景串联：创建后校验响应数据一致，并探查新资源能否查回。
+
+    注意：jsonplaceholder 是只读演示服务，POST 返回 201 并回显请求体，
+    但数据并不真正落库，随后按新 id 查询会得到 404。
+    真实项目应把下面标注的代码换成落库校验（查询新 id 并比对字段）。
+    "
+"passed","Sat Dec 12 03:18:13 UTC 2026","Sat Dec 12 03:18:13 UTC 2026","98","","test_yaml_driven","TestPostApi","","","删除帖子-DELETE返回200","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","100","","test_yaml_driven","TestPostApi","","","创建帖子-标题含中文与特殊字符","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"
+"passed","Sat Dec 12 03:18:12 UTC 2026","Sat Dec 12 03:18:12 UTC 2026","102","","test_yaml_driven","TestPostApi","","","创建帖子-userId为0","数据驱动主用例：请求参数与断言规则全部来自 YAML，新增用例无需改代码"

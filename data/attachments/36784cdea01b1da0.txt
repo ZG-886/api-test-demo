@@ -1,0 +1,8 @@
+2026-12-12 03:18:11,766 [INFO] 本次测试目标环境: https://jsonplaceholder.typicode.com
+2026-12-12 03:18:11,767 [INFO] --> GET https://jsonplaceholder.typicode.com/posts/1 params=None json=None
+2026-12-12 03:18:11,803 [INFO] <-- 200 {
+  "userId": 1,
+  "id": 1,
+  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+  "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+}

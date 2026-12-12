@@ -1,0 +1,8 @@
+INFO     root:conftest.py:42 本次测试目标环境: https://jsonplaceholder.typicode.com
+INFO     api_client:api_client.py:37 --> GET https://jsonplaceholder.typicode.com/posts/1 params=None json=None
+INFO     api_client:api_client.py:40 <-- 200 {
+  "userId": 1,
+  "id": 1,
+  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+  "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+}
