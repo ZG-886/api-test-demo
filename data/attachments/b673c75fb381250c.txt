@@ -1,0 +1,7 @@
+2026-12-19 02:33:16,962 [INFO] --> POST https://jsonplaceholder.typicode.com/posts params=None json={'userId': 0, 'title': '边界值测试', 'body': 'userId 为 0'}
+2026-12-19 02:33:16,981 [INFO] <-- 201 {
+  "userId": 0,
+  "title": "边界值测试",
+  "body": "userId 为 0",
+  "id": 101
+}

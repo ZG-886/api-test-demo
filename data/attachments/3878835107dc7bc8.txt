@@ -1,0 +1,6 @@
+{
+  "userId": 0,
+  "title": "边界值测试",
+  "body": "userId 为 0",
+  "id": 101
+}
