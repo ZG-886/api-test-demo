@@ -1,0 +1,2 @@
+INFO     api_client:api_client.py:37 --> DELETE https://jsonplaceholder.typicode.com/posts/1 params=None json=None
+INFO     api_client:api_client.py:40 <-- 200 {}
