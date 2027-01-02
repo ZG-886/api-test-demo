@@ -1,0 +1,7 @@
+2027-01-02 08:46:58,731 [INFO] --> PUT https://jsonplaceholder.typicode.com/posts/1 params=None json={'id': 1, 'userId': 1, 'title': '更新后的标题', 'body': '更新后的内容'}
+2027-01-02 08:46:58,750 [INFO] <-- 200 {
+  "id": 1,
+  "userId": 1,
+  "title": "更新后的标题",
+  "body": "更新后的内容"
+}

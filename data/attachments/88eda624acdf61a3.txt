@@ -1,0 +1,2 @@
+2027-01-02 08:46:58,771 [INFO] --> GET https://jsonplaceholder.typicode.com/posts/99999 params=None json=None
+2027-01-02 08:46:58,909 [INFO] <-- 404 {}

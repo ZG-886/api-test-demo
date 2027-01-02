@@ -1,0 +1,6 @@
+INFO     api_client:api_client.py:37 --> POST https://jsonplaceholder.typicode.com/posts params=None json={'userId': 1, 'title': '只有标题没有内容'}
+INFO     api_client:api_client.py:40 <-- 201 {
+  "userId": 1,
+  "title": "只有标题没有内容",
+  "id": 101
+}
